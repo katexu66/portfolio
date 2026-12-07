@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,173 +6,485 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kate Xu: Drawings</title>
     <link rel="stylesheet" href="./portfolio.css">
-    <style>
-        /* additions only; everything else comes from portfolio.css */
-        #modes { display: flex; gap: 22px; margin: 0 0 28px; }
-        #modes button {
-            font: inherit; font-size: 15px; background: none; border: 0; padding: 0 0 2px;
-            color: #888; cursor: pointer; border-bottom: 3px solid transparent;
-        }
-        #modes button:hover { color: rgb(38, 99, 35); }
-        #modes button[aria-pressed="true"] { color: #000; border-bottom-color: rgb(59, 140, 55); }
-        #blogs h3.group-title { font-size: 18px; margin: 36px 0 16px; }
-        #blogs h3.group-title:first-child { margin-top: 0; }
-        #photos .project-item { margin-bottom: 36px; }
-        #photos .project-item img { height: auto; aspect-ratio: 3 / 4; }  /* overrides the fixed 200px height in portfolio.css */
-        #photos .project-item img:focus-visible { outline: 2px solid rgb(59, 140, 55); outline-offset: 3px; }
 
-        /* click-in panel: your #overlay, with the drawing added above the text */
-        #overlay { z-index: 5; overflow-y: auto; padding: 20px 0 24px; box-sizing: border-box; }
-        #overlay img { display: block; width: calc(100% - 40px); max-height: 50%; object-fit: contain; margin: 0 20px 12px; }
-        #overlay h1 { margin: 0 0 4px; }
-        #overlay p { margin: 6px 0 0; font-size: 15px; }
-        #overlay .meta { color: #aab3d1; font-size: 13px; }
-        @media (max-width: 768px) { #overlay { width: 92%; height: 80%; } #photos { grid-template-columns: repeat(2, 1fr); } }
+    <style>
+        /* View mode tabs */
+        #modes {
+            display: flex;
+            gap: 22px;
+            margin: 0 0 28px;
+        }
+
+        #modes button {
+            font: inherit;
+            font-size: 15px;
+            background: none;
+            border: 0;
+            padding: 0 0 2px;
+            color: #888;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        #modes button:hover {
+            color: rgb(38, 99, 35);
+        }
+
+        #modes button[aria-pressed="true"] {
+            color: #000;
+            border-bottom-color: rgb(59, 140, 55);
+        }
+
+        #blogs h3.group-title {
+            font-size: 18px;
+            margin: 36px 0 16px;
+        }
+
+        #blogs h3.group-title:first-child {
+            margin-top: 0;
+        }
+
+        #photos .project-item {
+            margin-bottom: 36px;
+        }
+
+        #photos .project-item img {
+            height: auto;
+            aspect-ratio: 3 / 4;
+        }
+
+        #photos .project-item img:focus-visible {
+            outline: 2px solid rgb(59, 140, 55);
+            outline-offset: 3px;
+        }
+
+        /* Drawing detail overlay */
+        /* Full-size drawing overlay */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Full-size image */
+        #overlay img {
+            display: block;
+            /* max-width: 50%; */
+            max-height: 50vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        /* Close button */
+        .detail-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            border: none;
+            background: none;
+            color: #555;
+            font-size: 36px;
+            font-weight: 300;
+            cursor: pointer;
+            padding: 5px 12px;
+            z-index: 2;
+        }
+
+        .detail-close:hover {
+            color: rgb(59, 140, 55);
+        }
+
+        /* Reflections */
+        #reflections {
+            max-width: 850px;
+            margin: 50px auto;
+        }
+
+        #reflections h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .reflection-entry {
+            margin-bottom: 45px;
+        }
+
+        .reflection-entry h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .reflection-entry p {
+            font-size: 17px;
+            line-height: 1.8;
+            white-space: pre-line;
+            color: #444;
+        }
+
+        @media (max-width: 768px) {
+            #overlay {
+                padding: 3vh 3vw;
+            }
+
+            .detail-panel {
+                flex-direction: column;
+                padding: 45px 20px 25px;
+                gap: 15px;
+            }
+
+            .detail-image-container {
+                flex: none;
+                width: 100%;
+                height: 48vh;
+            }
+
+            .detail-info {
+                flex: none;
+                width: 100%;
+                padding: 10px;
+            }
+
+            #photos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #modes {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <div id="overlay" role="dialog" aria-modal="true" aria-label="Drawing details"></div>
+
+    <div id="overlay" role="dialog" aria-modal="true"
+         aria-label="Drawing details"></div>
 
     <div id="blogs">
-        <h1><a href="./index.html" class="name-link">Kate Xu</a></h1>
+
+        <h1>
+            <a href="./index.html" class="name-link">Kate Xu</a>
+        </h1>
+
         <p>
-            Drawings <br>
-            <a class="link" href="./index.html">Home</a>
+            Fall 2026, 21T.121 Drawing Portfolio <br>
         </p>
+
         <hr>
+
         <div id="modes" role="group" aria-label="View mode">
-            <button data-mode="curated" aria-pressed="true">Selected</button>
-            <button data-mode="chrono" aria-pressed="false">All, by date</button>
-            <button data-mode="genre" aria-pressed="false">All, by genre</button>
+            <button data-mode="curated" aria-pressed="true">Selected pieces</button>
+            <button data-mode="chrono" aria-pressed="false">All drawings, by date</button>
+            <button data-mode="genre" aria-pressed="false">All drawings, by genre</button>
+            <button data-mode="reflections" aria-pressed="false">Reflections</button>
         </div>
+
         <div id="gallery"></div>
+
     </div>
 
+
 <script>
-/* EDIT YOUR DRAWINGS HERE
-   Write each drawing in ONE of two ways. Both give the same result.
 
-   1) As a caption:   { file: "skeleton", caption: "Skeleton, 11/2/2026, Pencil", genre: "Anatomy" }
-      -> the title, date and medium are read out of the caption (Title, M/D/YYYY, Medium)
+/* EDIT YOUR DRAWINGS HERE */
 
-   2) As fields:      { file: "skeleton", title: "Skeleton", date: "11/2/2026", medium: "Pencil", genre: "Anatomy" }
-      -> the caption is written for you in the same format (date can also be 2026-11-02)
-
-   Other options: featured: true (shows in "Selected"), long: "text shown after clicking in", size: "30 × 40 cm".
-   A caption with no date is treated as just a title. */
 const FOLDER = "./drawings/";
-const EXT = "jpg";   // change to "png" / "jpeg" if your files differ
+const EXT = "jpg";
 
 const drawings = [
-  { file: "stair1",       caption: "Stairs 1",      genre: "Perspective" },
-  { file: "models1",      caption: "Models 1",      genre: "Figure study" },
-  { file: "models2",      caption: "Models 2",      genre: "Figure study" },
-  { file: "models3",      caption: "Models 3",      genre: "Figure study" },
-  { file: "models4",      caption: "Models 4",      genre: "Figure study" },
-  { file: "stair2",       caption: "Stairs 2",      genre: "Perspective" },
-  { file: "still1",       caption: "Still life 1",  genre: "Still life" },
-  { file: "still2",       caption: "Still life 2",  genre: "Still life" },
-  { file: "models5",      caption: "Models 5",      genre: "Figure study" },
-  { file: "models6",      caption: "Models 6",      genre: "Figure study" },
-  { file: "models7",      caption: "Models 7",      genre: "Figure study" },
-  { file: "pelvis",       caption: "Pelvis",        genre: "Sustained" },
-  { file: "models8",      caption: "Models 8",      genre: "Figure study" },
-  { file: "models9",      caption: "Models 9",      genre: "Figure study",     featured: true },
-  { file: "selfportrait", caption: "Self-Portrait, 12/6/2026, Pencil", genre: "Portrait",   featured: true },
-  { file: "mask",         caption: "Self-Portrait, 11/23/2026, Charcoal Pencil",          genre: "Portrait" },
-  { file: "self1",        caption: "Self-Portrait, 11/22/2026, Pencil",        genre: "Portrait" },
-  { file: "sofafoot",     caption: "Figure Study, 11/14/2026, Pencil",     genre: "Figure study" , featured: true },
-  { file: "sofafront",    caption: "Figure Study, 11/14/2026, Pencil",    genre: "Figure study" },
-  { file: "bedjacket",    caption: "Drapery, 11/8/2026, Pencil",     genre: "Drapery" , featured: true },
-  { file: "pillow",       caption: "Pillow",        genre: "Drapery" },
-  { file: "robe",         caption: "Master Copy, 11/7/2026, Charcoal", genre: "Drapery", featured: true },
-  { file: "skeleton",     caption: "Skeleton, 11/2/2026, Pencil",      genre: "Sustained" },
-  { file: "maseeh",       caption: "Maseeh",        genre: "Perspective"},
-  { file: "closet",       caption: "Closet",        genre: "Perspective" },
-  { file: "corner",       caption: "Corner",        genre: "Perspective" },
-  { file: "roomdoor",     caption: "Room door",     genre: "Still life",  featured: true }
+  { file: "stair1",       caption: "Stairs, 10/13/2026, Pencil",      genre: "Perspective" },
+  { file: "models1",      caption: "Model gestures, 10/5/2026, Pencil",      genre: "Figure study" },
+  { file: "models2",      caption: "Model gestures, 10/5/2026, Pencil",      genre: "Figure study" },
+  { file: "models3",      caption: "Model gestures, 10/5/2026, Pencil",      genre: "Figure study" },
+  { file: "models4",      caption: "Model gestures, 10/5/2026, Pencil",      genre: "Figure study" },
+  { file: "stair2",       caption: "Stairs, 10/19/2026, Pencil",      genre: "Perspective" },
+  { file: "still1",       caption: "Still life, 9/28/2026, Conte Crayon",  genre: "Still life" },
+  { file: "still2",       caption: "Still life, 9/28/2026, Charcoal Pencil",  genre: "Still life" },
+  { file: "still3",       caption: "Still life, 9/28/2026, Pencil",  genre: "Still life" },
+  { file: "still4",       caption: "Still life, 9/28/2026, Pencil",  genre: "Still life" },
+  { file: "still5",       caption: "Still life, 9/28/2026, Pencil",  genre: "Still life" },
+  { file: "models5",      caption: "Model gestures, 11/9/2026, Charcoal Pencil",      genre: "Figure study" },
+  { file: "models6",      caption: "Model gestures, 11/9/2026, Charcoal Pencil",      genre: "Figure study" },
+  { file: "models7",      caption: "Live model, 11/9/2026, Pencil",      genre: "Figure study" },
+  { file: "pelvis",       caption: "Pelvis, 11/9/2026, Ink",        genre: "Anatomy & botanical" },
+  { file: "models8",      caption: "Live model, 11/30/2026, Pencil",      genre: "Figure study" },
+  { file: "models9",      caption: "Live model, 11/30/2026, Pencil",      genre: "Figure study" },
+  { file: "selfportrait", caption: "Self-portrait, 12/6/2026, Pencil", genre: "Portrait", featured: true },
+  { file: "mask",         caption: "Self-portrait, 11/23/2026, Charcoal Pencil", genre: "Portrait" },
+  { file: "self1",        caption: "Self-portrait, 11/22/2026, Pencil", genre: "Portrait" },
+  { file: "sofafoot",     caption: "Figure study, 11/14/2026, Pencil", genre: "Figure study", featured: true },
+  { file: "sofafront",    caption: "Figure study, 11/14/2026, Pencil", genre: "Figure study" },
+  { file: "bedjacket",    caption: "Drapery, 11/8/2026, Pencil", genre: "Drapery", featured: true },
+  { file: "pillow",       caption: "Pillow, 11/8/2026, Pencil",        genre: "Drapery" },
+  { file: "robe",         caption: "Master copy, 11/7/2026, Charcoal", genre: "Drapery", featured: true },
+  { file: "skeleton",     caption: "Skeleton, 11/2/2026, Pencil", genre: "Anatomy & botanical" },
+  { file: "maseeh",       caption: "Maseeh stairwell, 10/18/2026, Pencil",        genre: "Perspective"},
+  { file: "closet",       caption: "Closet perspective, 10/13/2026, Pencil",        genre: "Perspective" },
+  { file: "corner",       caption: "Corner perspective, 10/12/2026, Pencil",        genre: "Perspective" },
+  { file: "roomdoor",     caption: "Still life, 10/3/2026, Charcoal", genre: "Still life", featured: true },
+  { file: "botanical",    caption: "Botanical drawing, 11/29/2026, Pencil", genre: "Anatomy & botanical", featured: true },
+  { file: "hands",    caption: "Hand study, 11/1/2026, Pencil", genre: "Portrait" }
 ];
 
+
+/* REFLECTIONS
+   Add, remove, or edit entries here.
+   Each entry becomes its own section.
+*/
+
+const reflections = [
+    {
+        title: "Learnings",
+        text: `Write your reflection here.`
+    },
+    {
+        title: "Moving forward",
+        text: `Write another reflection here.`
+    }
+];
+
+/* I like charcoal + drapery drawing, shadows and light
+need to be more patient and precise with architecture drawings/measuring */
+
+
 /* ---- caption <-> fields ---- */
+
 const pad = n => String(n).padStart(2, "0");
-function toISO(s) {                       // "11/2/2026" or "2026-11-02" -> "2026-11-02"
-  let m = String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (m) return `${m[3]}-${pad(m[1])}-${pad(m[2])}`;
-  m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : "";
+
+function toISO(s) {
+    let m = String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    if (m) return `${m[3]}-${pad(m[1])}-${pad(m[2])}`;
+
+    m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+
+    return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : "";
 }
-const showDate = iso => { const [y, m, d] = iso.split("-"); return `${+m}/${+d}/${y}`; };
+
+const showDate = iso => {
+    const [y, m, d] = iso.split("-");
+    return `${+m}/${+d}/${y}`;
+};
 
 drawings.forEach(d => {
-  if (d.caption) {                        // caption -> title, date, medium
-    const parts = d.caption.split(",").map(s => s.trim());
-    const i = parts.findIndex(p => toISO(p));
-    if (i > -1) {
-      d.title = parts.slice(0, i).join(", ");
-      d.date = toISO(parts[i]);
-      d.medium = parts.slice(i + 1).join(", ");
-    } else d.title = d.caption;
-  }
-  if (d.date) d.date = toISO(d.date);     // fields -> ISO date used for sorting
-  d.caption = [d.title, d.date && showDate(d.date), d.medium].filter(Boolean).join(", ");
+    if (d.caption) {
+        const parts = d.caption.split(",").map(s => s.trim());
+        const i = parts.findIndex(p => toISO(p));
+
+        if (i > -1) {
+            d.title = parts.slice(0, i).join(", ");
+            d.date = toISO(parts[i]);
+            d.medium = parts.slice(i + 1).join(", ");
+        } else {
+            d.title = d.caption;
+        }
+    }
+
+    if (d.date) d.date = toISO(d.date);
+
+    d.caption = [
+        d.title,
+        d.date && showDate(d.date),
+        d.medium
+    ].filter(Boolean).join(", ");
 });
 
-/* newest first by date; drawings without a date follow, in reverse list order */
+
+/* Sorting */
+
 function ordered(list) {
-  const dated = list.filter(d => d.date).sort((a, b) => b.date.localeCompare(a.date));
-  const undated = list.filter(d => !d.date).reverse();
-  return [...dated, ...undated];
+    const dated = list
+        .filter(d => d.date)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+    const undated = list
+        .filter(d => !d.date)
+        .reverse();
+
+    return [...dated, ...undated];
 }
+
+
+/* Gallery */
 
 const gallery = document.getElementById("gallery");
 const overlay = document.getElementById("overlay");
 const buttons = document.querySelectorAll("#modes button");
+
 const src = d => `${FOLDER}${d.file}.${EXT}`;
 
+
 function photos(list) {
-  const wrap = document.createElement("div");
-  wrap.id = "photos";
-  list.forEach(d => {
-    const item = document.createElement("div");
-    item.className = "project-item";
-    item.innerHTML = `<img src="${src(d)}" alt="${d.title}" tabindex="0" data-i="${drawings.indexOf(d)}" loading="lazy">
-      <p class="caption"><b>${d.title}</b>${d.caption.slice(d.title.length)}</p>`;
-    wrap.appendChild(item);
-  });
-  return wrap;
+    const wrap = document.createElement("div");
+    wrap.id = "photos";
+
+    list.forEach(d => {
+        const item = document.createElement("div");
+        item.className = "project-item";
+
+        item.innerHTML = `
+            <img src="${src(d)}"
+                 alt="${d.title}"
+                 tabindex="0"
+                 data-i="${drawings.indexOf(d)}"
+                 loading="lazy">
+
+            <p class="caption">
+                <b>${d.title}</b>${d.caption.slice(d.title.length)}
+            </p>
+        `;
+
+        wrap.appendChild(item);
+    });
+
+    return wrap;
 }
+
+
+/* Reflections */
+
+function renderReflections() {
+    const wrap = document.createElement("div");
+    wrap.id = "reflections";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Reflections";
+
+    wrap.appendChild(heading);
+
+    reflections.forEach(r => {
+        const section = document.createElement("section");
+        section.className = "reflection-entry";
+
+        const title = document.createElement("h3");
+        title.textContent = r.title;
+
+        const text = document.createElement("p");
+        text.textContent = r.text;
+
+        section.append(title, text);
+        wrap.appendChild(section);
+    });
+
+    gallery.appendChild(wrap);
+}
+
+
+/* Render different gallery modes */
 
 function render(mode) {
-  gallery.innerHTML = "";
-  if (mode === "curated") gallery.appendChild(photos(ordered(drawings.filter(d => d.featured))));
-  else if (mode === "chrono") gallery.appendChild(photos(ordered(drawings)));
-  else [...new Set(drawings.map(d => d.genre))].sort().forEach(g => {
-    const h = document.createElement("h3");
-    h.className = "group-title";
-    h.textContent = g;
-    gallery.append(h, photos(ordered(drawings.filter(d => d.genre === g))));
-  });
-  buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    gallery.innerHTML = "";
+
+    if (mode === "curated") {
+        gallery.appendChild(
+            photos(ordered(drawings.filter(d => d.featured)))
+        );
+    }
+
+    else if (mode === "chrono") {
+        gallery.appendChild(photos(ordered(drawings)));
+    }
+
+    else if (mode === "genre") {
+        [...new Set(drawings.map(d => d.genre))]
+            .sort()
+            .forEach(g => {
+
+                const h = document.createElement("h3");
+                h.className = "group-title";
+                h.textContent = g;
+
+                gallery.append(
+                    h,
+                    photos(ordered(drawings.filter(d => d.genre === g)))
+                );
+            });
+    }
+
+    else if (mode === "reflections") {
+        renderReflections();
+    }
+
+    buttons.forEach(b =>
+        b.setAttribute("aria-pressed", b.dataset.mode === mode)
+    );
 }
+
+
+/* Drawing detail view */
 
 function openOverlay(i) {
-  const d = drawings[i];
-  const meta = [d.genre, d.date && showDate(d.date), d.medium, d.size].filter(Boolean).join(", ");
-  overlay.innerHTML = `<img src="${src(d)}" alt="${d.title}">
-    <h1>${d.title}</h1>
-    <p class="meta">${meta}</p>
-    ${d.long ? `<p>${d.long}</p>` : ""}`;
-  overlay.style.display = "block";
-}
-function closeOverlay() { overlay.style.display = "none"; }
+    const d = drawings[i];
 
-buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.mode)));
-gallery.addEventListener("click", e => { if (e.target.dataset.i) openOverlay(e.target.dataset.i); });
-gallery.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.i) openOverlay(e.target.dataset.i); });
-overlay.addEventListener("click", closeOverlay);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
+    overlay.innerHTML = `
+        <button class="detail-close"
+                aria-label="Close"
+                onclick="closeOverlay()">
+            &times;
+        </button>
+
+        <img src="${src(d)}" alt="${d.title}">
+    `;
+
+    overlay.style.display = "flex";
+}
+
+function closeOverlay() {
+    overlay.style.display = "none";
+}
+
+
+/* Event listeners */
+
+buttons.forEach(b => {
+    b.addEventListener("click", () => render(b.dataset.mode));
+});
+
+
+gallery.addEventListener("click", e => {
+    if (e.target.dataset.i !== undefined) {
+        openOverlay(Number(e.target.dataset.i));
+    }
+});
+
+
+gallery.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.dataset.i !== undefined) {
+        openOverlay(Number(e.target.dataset.i));
+    }
+});
+
+
+/* Close when clicking outside the detail panel */
+
+overlay.addEventListener("click", e => {
+    if (e.target === overlay) closeOverlay();
+});
+
+
+/* Escape key closes detail view */
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        closeOverlay();
+    }
+});
+
+
+/* Initial gallery */
 
 render("curated");
+
 </script>
+
 </body>
 </html>
