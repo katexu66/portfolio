@@ -243,13 +243,23 @@ const drawings = [
 
 const reflections = [
     {
-        title: "Learnings",
-        text: `Write your reflection here.`
+        title: "Learnings & Reflections",
+        text: `Before this semester I had very little experience with drawing, so through taking this class I learned a lot about many aspects of drawing: about linear perspective, about light and shadow and using tonal differences to convey depth, about different mediums, and about gesture and contour and the balance between drawing freely and with precision.
+
+        I learned that I most enjoy drawings which involve the use of tonal differences to convey depth and texture, such as drawings of draperies or clothes on a figure. I also quite enjoy drawing figures and portraits as a whole; conveying a person's likeness is something I struggled with a lot when first beginning but now find satisfying and fulfilling. For instance, over the past few weeks I drew 3 self-portraits, and while the first 2 looked absolutely nothing like me, the last I believe captures my essence and features quite realistically.
+
+        In terms of medium, I really like drawing with charcoal. There is something both freeing and satisfying in the process of gradually building up the drawing and correcting as you go. It also feels like a bold medium, and I like drawing freely and boldly.
+
+        Between gesture and contour, my natural drawing tendencies lie in gesture and sketching things freely and intuitively. However, in the last few weeks of the semester, precise pencil drawings also grew on me, as I became more patient with my drawing and learned to measure, indicate, and observe more carefully and precisely to create more realistic drawings. I think this has been my greatest area of growth: I've learned to appreciate the care and patience that goes into making polished and realistic drawings, and to realize that gesture alone is not enough (especially as a just-beginning artist who has not yet developed solid intuition for proportions and shading).
+
+        Moving forward, I want to practice more linear perspective drawings, as I have found that pieces involving linear perspective (such as interior or exterior architecture) have been the most difficult for me out of all of the genres we have practiced.
+
+        Overall, I feel that I've grown much as an artist, and I now also have a clear understanding of what I can practice and how I can improve more in the future. :)`
     },
-    {
-        title: "Moving forward",
-        text: `Write another reflection here.`
-    }
+    // {
+    //     title: "Moving forward",
+    //     text: `Write another reflection here.`
+    // }
 ];
 
 /* I like charcoal + drapery drawing, shadows and light
@@ -357,7 +367,6 @@ function renderReflections() {
     wrap.id = "reflections";
 
     const heading = document.createElement("h2");
-    heading.textContent = "Reflections";
 
     wrap.appendChild(heading);
 
