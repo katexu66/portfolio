@@ -16,7 +16,10 @@
     </div> -->
     <div id="magnify">
         <h1 onclick="closemagnify()"><i class="fas fa-times"></i></h1>
-        <div id="img_here"></div>
+        <div id="magnify_content">
+            <div id="img_here"></div>
+            <p id="img_caption"></p>
+        </div>
     </div>
     <header id="header" class="animated slideInDown" style="animation-delay:0.1s;">
         <table>
@@ -145,20 +148,20 @@
     <h1>drawings</h1>
     <div id="artpieces">
         <div class="art-column">
-            <img onclick="magnify($(this).attr('src'))" src="./drawings/selfportrait.jpg">
+            <img onclick="magnify($(this).attr('src'), 'Self-portrait, 12/6/2026, Pencil')" src="./drawings/selfportrait.jpg">
         </div>
 
         <div class="art-column">
-            <img onclick="magnify($(this).attr('src'))" src="./drawings/bedjacket.jpg">
-            <img onclick="magnify($(this).attr('src'))" src="./drawings/robe.jpg">
+            <img onclick="magnify($(this).attr('src'), 'Drapery, 11/8/2026, Pencil')" src="./drawings/bedjacket.jpg">
+            <img onclick="magnify($(this).attr('src'), 'Master copy (Sargent\'s \'Sketch for the Sorrowful Mysteries\'), 11/7/2026, Charcoal')" src="./drawings/robe.jpg">
         </div>
 
         <div class="art-column">
-            <img onclick="magnify($(this).attr('src'))" src="./drawings/roomdoor.jpg">
+            <img onclick="magnify($(this).attr('src'), 'Still life, 10/3/2026, Charcoal')" src="./drawings/roomdoor.jpg">
         </div>
 
         <div class="art-column">
-            <img onclick="magnify($(this).attr('src'))" src="./drawings/sofafoot.jpg">
+            <img onclick="magnify($(this).attr('src'), 'Figure study, 11/14/2026, Pencil')" src="./drawings/sofafoot.jpg">
         </div>
     </div>
     <!-- <div id="contact">
@@ -205,6 +208,7 @@
                 </tr>
             </table>
     </div> -->
+    <p><br></p>
     <div id="footer">
         © 2025 Kate Xu
         <!-- <br> <a href="mailto:katexu66@mit.edu">katexu66@mit.edu</a> -->

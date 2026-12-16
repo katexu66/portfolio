@@ -25,22 +25,27 @@ if ((width >= 1000)){
 }
 }
 
-function magnify(imglink){
-    $("#img_here").css("background",`url('${imglink}') center center`);
+function magnify(imglink, caption = "") {
+    $("#img_here").css("background", `url('${imglink}') center center`);
+    $("#img_caption").text(caption);
+
     $("#magnify").css("display","flex");
-    $("#magnify").addClass("animated fadeIn");
+    $("#magnify").removeClass("fadeOut").addClass("animated fadeIn");
+
     setTimeout(function(){
         $("#magnify").removeClass("animated fadeIn");
-    },800);
+    },400);
 }
 
 function closemagnify(){
-    $("#magnify").addClass("animated fadeOut");
+    $("#magnify").removeClass("fadeIn").addClass("animated fadeOut");
+
     setTimeout(function(){
         $("#magnify").css("display","none");
         $("#magnify").removeClass("animated fadeOut");
-        $("#img_here").css("background",`url('') center center`);
-    },800);
+        $("#img_here").css("background","none");
+        $("#img_caption").text("");
+    },400);
 }
 
 $(document).ready(function(){

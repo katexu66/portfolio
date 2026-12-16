@@ -105,6 +105,7 @@ header table {
 #navigation {
     width:80%;
 }
+
 #magnify {
     width:100vw;
     height:100vh;
@@ -112,28 +113,46 @@ header table {
     position:fixed;
     z-index:4;
     display:none;
-    flex-direction: column;
+    align-items:center;
     justify-content:center;
 }
 #magnify h1 {
     position:absolute;
-    top:0;
-    right:0;
-    margin:20px 40px;
+    top:10px;
+    right:25px;
     color:#fff;
-    transition:0.4s ease-in-out;
-}
-#magnify h1:hover{
-    color:rgb(59, 140, 55);
+    font-size:25px;
+    font-weight:normal;
     cursor:pointer;
+    transition:0.3s ease-in-out;
+}
+#magnify h1:hover {
+    opacity:0.6;
+}
+#magnify_content {
+    width:80%;
+    height:85%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
 }
 #img_here {
-    width:90%;
+    width:100%;
     height:90%;
     background-size:contain !important;
     background-repeat:no-repeat !important;
-    margin:0px auto;
+    background-position:center center !important;
 }
+#img_caption {
+    color:rgba(255,255,255,0.8);
+    font-size:14px;
+    font-weight:normal;
+    letter-spacing:0.5px;
+    margin-top:15px;
+    text-align:center;
+}
+
 #logo {
     font-size:24px;
     color:rgb(59, 140, 55);
