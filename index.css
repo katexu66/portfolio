@@ -406,7 +406,8 @@ header table {
 #footer {
     width:100%;
     /* padding:10vh 0px; */
-    padding:3vh 0px;
+    padding:3vh 0px 0px;
+    margin:0;
     text-align:center;
     /* font-weight:bold; */
     font-weight: 500;
