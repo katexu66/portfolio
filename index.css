@@ -261,6 +261,43 @@ header table {
     transform: scale(1.02);
     cursor: pointer;
 }
+
+#drawings {
+    width:92vw;
+    padding:6vh 4vw;
+    font-weight:bold;
+}
+#drawings h1 {
+    padding:5px 0px;
+    border-bottom:4px solid rgb(59, 140, 55);
+    width:16%;
+}
+
+#artpieces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4%;
+    width: 100%;
+}
+
+.art-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4%;
+}
+
+.art-column img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    transition: 0.4s ease-in-out;
+}
+
+.art-column img:hover {
+    transform: scale(1.02);
+    cursor: pointer;
+}
+
 #bio {
     width:92vw;
     padding:6vh 4vw;
